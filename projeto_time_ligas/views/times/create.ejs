@@ -1,0 +1,47 @@
+<%- include('../partials/header', { title: 'Novo Time' }) %>
+<%- include('../partials/messages') %>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Cadastrar Novo Time</h3>
+            </div>
+            <div class="card-body">
+                <form action="/times" method="POST">
+                    <div class="mb-3">
+                        <label for="nome" class="form-label">Nome do Time <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="nome" name="nome" required 
+                            placeholder="Ex: Flamengo">
+                    </div>
+                    <div class="mb-3">
+                        <label for="cidade" class="form-label">Cidade <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="cidade" name="cidade" required 
+                            placeholder="Ex: Rio de Janeiro">
+                    </div>
+                    <div class="mb-3">
+                        <label for="ano_fundacao" class="form-label">Ano de Fundação</label>
+                        <input type="number" class="form-control" id="ano_fundacao" name="ano_fundacao" 
+                            placeholder="Ex: 1895" min="1800" max="<%= new Date().getFullYear() %>">
+                    </div>
+                    <div class="mb-3">
+                        <label for="liga_id" class="form-label">Liga <span class="text-danger">*</span></label>
+                        <select class="form-select" id="liga_id" name="liga_id" required>
+                            <option value="">Selecione uma liga</option>
+                            <% ligas.forEach(function(liga) { %>
+                                <option value="<%= liga.id %>"><%= liga.nome %> - <%= liga.pais %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Cadastrar</button>
+                        <a href="/times" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
+

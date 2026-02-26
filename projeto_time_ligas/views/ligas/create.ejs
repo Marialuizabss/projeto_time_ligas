@@ -1,0 +1,38 @@
+<%- include('../partials/header', { title: 'Nova Liga' }) %>
+<%- include('../partials/messages') %>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Cadastrar Nova Liga</h3>
+            </div>
+            <div class="card-body">
+                <form action="/ligas" method="POST">
+                    <div class="mb-3">
+                        <label for="nome" class="form-label">Nome da Liga <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="nome" name="nome" required 
+                            placeholder="Ex: Brasileirão Série A">
+                    </div>
+                    <div class="mb-3">
+                        <label for="pais" class="form-label">País <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="pais" name="pais" required 
+                            placeholder="Ex: Brasil">
+                    </div>
+                    <div class="mb-3">
+                        <label for="ano_criacao" class="form-label">Ano de Criação</label>
+                        <input type="number" class="form-control" id="ano_criacao" name="ano_criacao" 
+                            placeholder="Ex: 1971" min="1800" max="<%= new Date().getFullYear() %>">
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Cadastrar</button>
+                        <a href="/ligas" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
+
